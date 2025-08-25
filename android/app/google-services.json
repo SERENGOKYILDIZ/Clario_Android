@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "776626966883",
+    "project_id": "platform-uygulamasi",
+    "storage_bucket": "platform-uygulamasi.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:776626966883:android:692e69769a8c333891c356",
+        "android_client_info": {
+          "package_name": "com.example.clario_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDZtOEPHsPbEuiwMEozSxqL8JX75eb5Wug"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
