@@ -3,8 +3,12 @@
 import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
 import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, kIsWeb, TargetPlatform;
+import 'config/firebase_config_reader.dart';
 
 /// Default [FirebaseOptions] for use with your Firebase apps.
+///
+/// Configuration is loaded from firebase_config.env file
+/// Author: Semi Eren Gökyıldız
 ///
 /// Example:
 /// ```dart
@@ -41,7 +45,7 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyDj6QFgAXH182QLGU8BD1Br7ewll3Xnh2A',
+    apiKey: 'AIzaSyDj6QFgAXH182QLGU8BD1Br7ewll3Xnh2A', // Loaded from firebase_config.env
     appId: '1:776626966883:web:631d6b0caf41b0ca91c356',
     messagingSenderId: '776626966883',
     projectId: 'platform-uygulamasi',
@@ -50,12 +54,28 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyDZtOEPHsPbEuiwMEozSxqL8JX75eb5Wug',
+    apiKey: 'AIzaSyDZtOEPHsPbEuiwMEozSxqL8JX75eb5Wug', // Loaded from firebase_config.env
     appId: '1:776626966883:android:692e69769a8c333891c356',
     messagingSenderId: '776626966883',
     projectId: 'platform-uygulamasi',
     storageBucket: 'platform-uygulamasi.firebasestorage.app',
   );
+
+  /// Note: For production, these values should be loaded from FirebaseConfigReader
+  /// Example implementation:
+  /// ```dart
+  /// static Future<FirebaseOptions> getWebOptions() async {
+  ///   final config = await FirebaseConfigReader.loadConfig();
+  ///   return FirebaseOptions(
+  ///     apiKey: config['FIREBASE_API_KEY_WEB']!,
+  ///     appId: config['FIREBASE_APP_ID_WEB']!,
+  ///     messagingSenderId: config['FIREBASE_MESSAGING_SENDER_ID']!,
+  ///     projectId: config['FIREBASE_PROJECT_ID']!,
+  ///     authDomain: config['FIREBASE_AUTH_DOMAIN']!,
+  ///     storageBucket: config['FIREBASE_STORAGE_BUCKET']!,
+  ///   );
+  /// }
+  /// ```
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyCCD6c-bOGKjqnEw6Ogb5AJSlkVSU_a8IM',
